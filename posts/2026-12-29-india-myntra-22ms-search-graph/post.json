@@ -1,0 +1,159 @@
+{
+  "usable": true,
+  "topic": "Myntra 22ms Search Graph",
+  "hook": "Why searching Myntra **never breaks** anymore",
+  "subhook": "How 74M parameters replaced keyword search and multi-second LLMs in 22 milliseconds.",
+  "slides": [
+    {
+      "heading": "The Bag-of-Words Problem",
+      "body": "Search for \"sneakers without laces\" on traditional keyword engines, and you get shoelaces. Search for \"cream sofa cover\", and face cream appears. Keyword indices treat queries as **unordered bags of tokens**, completely missing intent.",
+      "code": ""
+    },
+    {
+      "heading": "Why Generative LLMs Fail Here",
+      "body": "Routing millions of queries to multi-second **generative LLMs** destroys search SLAs. Meanwhile, dense vector search often collapses rigid attribute constraints and exact negations. Myntra needed deep semantic extraction in **tens of milliseconds**.",
+      "code": ""
+    },
+    {
+      "heading": "A Grammar of 18 Entities",
+      "body": "Instead of guessing tokens, Myntra mapped queries into graphs using **18 canonical entities** and **5 directed edges**. Rules like the Head-Noun rule and zero product-to-product modification resolved complex phrases like ethnic co-ord sets.",
+      "code": ""
+    },
+    {
+      "heading": "The 74M DeBERTa Backbone",
+      "body": "Early prototypes scored just 0.25 F1 due to noisy labels. After schema linting, they trained a compact **74M-parameter DeBERTa** to jointly extract character spans and directed relation vectors in a **single pass**.",
+      "code": ""
+    },
+    {
+      "heading": "Eliminating Evaluation Leakage",
+      "body": "Reordered queries like \"shoes men black\" and \"black shoes for men\" artificially inflate benchmark accuracy. Myntra clustered normalized queries using **Union-Find hashing** to guarantee a leak-free 169k-query holdout split.",
+      "code": ""
+    },
+    {
+      "heading": "Cracking the Long Tail",
+      "body": "By sampling rare tail queries at **3x frequency** and warm-starting with halved learning rates, the model hit **97% Entity F1** while running at ~22 ms p95 in live production.",
+      "code": ""
+    }
+  ],
+  "cta": "Follow Prod Down for how Indian engineering works under the hood.",
+  "comment_prompt": "Would you use SLMs or regex here?",
+  "caption": "Why searching Myntra **never breaks** anymore\n\nType “sneakers without laces” into an old-school search bar, and you will probably see replacement shoelaces. Type “cream sofa cover,” and skincare moisturizers pop up. To a standard keyword index, queries are just unordered bags of words.\n\nUsing massive generative LLMs was not an option—search gateways require responses in tens of milliseconds, not multi-second waits. And dense vector embeddings often miss exact negations and bundled product sets.\n\nMyntra solved this by compiling raw shopper queries into entity-relation graphs. Powered by a custom 74M-parameter DeBERTa model, it extracts 18 canonical entity types and 5 directed edges in just 22 ms at p95.\n\nWould you use SLMs or regex here?",
+  "hashtags": [
+    "#myntra",
+    "#engineering",
+    "#systemdesign",
+    "#nlp",
+    "#machinelearning",
+    "#datascience",
+    "#searchengine",
+    "#softwareengineering",
+    "#techindia",
+    "#devcommunity",
+    "#backend",
+    "#deeplearning"
+  ],
+  "yt_title": "How Myntra Built a 22ms Search Engine with a 74M DeBERTa",
+  "yt_description": "Keyword search fails on queries like 'sneakers without laces'. Here is how Myntra built a custom 74M-parameter DeBERTa model to parse shopper intent into relational graphs in just 22 ms.",
+  "yt_tags": [
+    "myntra",
+    "search engine",
+    "deberta",
+    "nlp",
+    "machine learning",
+    "system design",
+    "software engineering",
+    "tech architecture"
+  ],
+  "reel_script": {
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "Searching for sneakers without laces used to show you shoelaces.",
+        "headline": "How Myntra Fixed **Search Intent**",
+        "visual": "A pair of clean white sneakers floating in dark space with detached shoelaces drifting away, dramatic studio lighting"
+      },
+      {
+        "type": "shot",
+        "narration": "A bag-of-words index sees words in isolation. It cannot tell an attribute from an actual product.",
+        "set": "desk",
+        "action": "type",
+        "camera": "push",
+        "kicker": "BAG OF WORDS",
+        "headline": "Zero Relational Context",
+        "screen_title": "Query Parser",
+        "screen_lines": [
+          "query: sneakers without laces",
+          "matches: [sneakers, laces]",
+          "intent: unknown"
+        ],
+        "event": "none"
+      },
+      {
+        "type": "compare",
+        "narration": "And calling giant LLMs takes multi-second runtimes, wrecking strict e-commerce latency budgets.",
+        "a_title": "GENERATIVE LLM",
+        "a_text": "Multi-second response times",
+        "b_title": "SEARCH SLA",
+        "b_text": "Tens of milliseconds"
+      },
+      {
+        "type": "shot",
+        "narration": "Then it got worse. Their initial model scored just 0.25 F1 due to noisy annotations.",
+        "set": "controlroom",
+        "action": "shocked",
+        "event": "none",
+        "camera": "orbit",
+        "kicker": "FIRST ATTEMPT",
+        "headline": "0.25 F1 Score",
+        "screen_title": "",
+        "screen_lines": []
+      },
+      {
+        "type": "flow",
+        "narration": "So Myntra defined an explicit grammar with 18 entities and 5 directed relational edges.",
+        "nodes": [
+          "Raw Query",
+          "18 Entity Types",
+          "5 Directed Edges",
+          "Precision Facets"
+        ],
+        "fail": null,
+        "note": "Transforms raw text into a graph"
+      },
+      {
+        "type": "shot",
+        "narration": "They distilled the logic into a custom 74 million parameter DeBERTa model in a single pass.",
+        "set": "datacenter",
+        "action": "walk",
+        "camera": "handheld",
+        "kicker": "74M DEBERTA",
+        "event": "none",
+        "headline": "",
+        "screen_title": "",
+        "screen_lines": []
+      },
+      {
+        "type": "stat",
+        "narration": "In production, it parses raw shopper queries into precision graphs in just 22 milliseconds at p95.",
+        "value": "22",
+        "suffix": "MS",
+        "label": "P95 production latency",
+        "prefix": ""
+      },
+      {
+        "type": "lesson",
+        "narration": "Strict semantic contracts beat giant models under tight latency budgets. Would you build this with SLMs or regex?",
+        "text": "Small **specialized models** beat giant LLMs",
+        "visual": "A glowing geometric knowledge graph converging neatly into a glowing microchip, cinematic depth of field"
+      }
+    ]
+  },
+  "pillar": "india",
+  "source_id": "india:https://medium.com/myntra-engineering/decoding-shopper-intent-at-scale-real-time-query-ner-relation-extraction-e917560a568d?source=rss----7484818e9f88---4",
+  "source_url": "https://medium.com/myntra-engineering/decoding-shopper-intent-at-scale-real-time-query-ner-relation-extraction-e917560a568d?source=rss----7484818e9f88---4",
+  "source_title": "Decoding Shopper Intent at Scale: Real-Time Query NER & Relation Extraction",
+  "grounded": true,
+  "formats": [
+    "reel"
+  ]
+}

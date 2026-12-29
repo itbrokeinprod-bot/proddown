@@ -11,5 +11,18 @@
     "issue": "",
     "published": false,
     "results": {}
+  },
+  {
+    "date": "2026-12-29",
+    "pillar": "india",
+    "source_id": "india:https://medium.com/myntra-engineering/decoding-shopper-intent-at-scale-real-time-query-ner-relation-extraction-e917560a568d?source=rss----7484818e9f88---4",
+    "topic": "Myntra 22ms Search Graph",
+    "formats": [
+      "reel"
+    ],
+    "folder": "posts/2026-12-29-india-myntra-22ms-search-graph",
+    "issue": "",
+    "published": false,
+    "results": {}
   }
 ]

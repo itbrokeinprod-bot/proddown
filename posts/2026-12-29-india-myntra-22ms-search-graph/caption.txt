@@ -1,0 +1,13 @@
+Why searching Myntra **never breaks** anymore
+
+Type “sneakers without laces” into an old-school search bar, and you will probably see replacement shoelaces. Type “cream sofa cover,” and skincare moisturizers pop up. To a standard keyword index, queries are just unordered bags of words.
+
+Using massive generative LLMs was not an option—search gateways require responses in tens of milliseconds, not multi-second waits. And dense vector embeddings often miss exact negations and bundled product sets.
+
+Myntra solved this by compiling raw shopper queries into entity-relation graphs. Powered by a custom 74M-parameter DeBERTa model, it extracts 18 canonical entity types and 5 directed edges in just 22 ms at p95.
+
+Would you use SLMs or regex here?
+
+Source: https://medium.com/myntra-engineering/decoding-shopper-intent-at-scale-real-time-query-ner-relation-extraction-e917560a568d?source=rss----7484818e9f88---4
+
+#myntra #engineering #systemdesign #nlp #machinelearning #datascience #searchengine #softwareengineering #techindia #devcommunity #backend #deeplearning

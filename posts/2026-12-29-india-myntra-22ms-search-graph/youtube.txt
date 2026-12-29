@@ -1,0 +1,12 @@
+TITLE:
+How Myntra Built a 22ms Search Engine with a 74M DeBERTa #Shorts
+
+DESCRIPTION:
+Keyword search fails on queries like 'sneakers without laces'. Here is how Myntra built a custom 74M-parameter DeBERTa model to parse shopper intent into relational graphs in just 22 ms.
+
+Source: https://medium.com/myntra-engineering/decoding-shopper-intent-at-scale-real-time-query-ner-relation-extraction-e917560a568d?source=rss----7484818e9f88---4
+
+#myntra #engineering #systemdesign #nlp #machinelearning #datascience #searchengine #softwareengineering #Shorts
+
+TAGS:
+myntra, search engine, deberta, nlp, machine learning, system design, software engineering, tech architecture
