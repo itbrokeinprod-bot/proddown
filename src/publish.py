@@ -13,7 +13,8 @@ class IGError(RuntimeError):
 
 
 def _base() -> str:
-    return f"https://graph.instagram.com/{os.environ.get('GRAPH_API_VERSION', 'v25.0')}"
+    host = os.environ.get("IG_API_HOST") or "graph.facebook.com"
+    return f"https://{host}/{os.environ.get('GRAPH_API_VERSION') or 'v27.0'}"
 
 
 def _post(path: str, data: dict) -> dict:
