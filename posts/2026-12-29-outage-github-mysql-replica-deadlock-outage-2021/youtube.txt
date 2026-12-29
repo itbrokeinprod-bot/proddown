@@ -1,0 +1,12 @@
+TITLE:
+How a Single MySQL Table Rename Broke GitHub for Nearly 3 Hours #Shorts
+
+DESCRIPTION:
+In November 2021, GitHub suffered a 2-hour and 50-minute outage when a routine MySQL table rename triggered a cascading semaphore deadlock across its read replicas. Here is the postmortem breakdown.
+
+Source: https://github.blog/2021-12-01-github-availability-report-november-2021/
+
+#github #mysql #systemdesign #devops #sre #softwareengineering #backenddeveloper #database #Shorts
+
+TAGS:
+github, mysql, system design, devops, sre, outage, backend engineering, database migration

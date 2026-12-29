@@ -1,0 +1,9 @@
+A routine MySQL schema migration that took weeks of prep triggered a novel semaphore deadlock during its final table rename step.
+
+Yeh crash-recovery loop sabse dangerous hota hai: surviving read replicas took on redirected traffic, only to crash again immediately under load. GitHub chose to prioritize data integrity over raw uptime by isolating broken replicas until they finished the rename cleanly.
+
+Has an automated failover or recovery loop ever made an outage worse in your systems?
+
+Source: https://github.blog/2021-12-01-github-availability-report-november-2021/
+
+#github #mysql #systemdesign #devops #sre #softwareengineering #backenddeveloper #database #postmortem #cloudcomputing #reliability #techoutage
