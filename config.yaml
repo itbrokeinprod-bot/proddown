@@ -146,8 +146,8 @@ voice:
   # "elevenlabs": most human, paid (ELEVENLABS_API_KEY)
   # "edge": free Microsoft voices · "gemini": Gemini TTS
   provider: "kokoro"
-  kokoro_voice: "bm_george"          # British male. Others: am_michael, am_fenrir, am_adam, bm_lewis
-  kokoro_lang: "en-gb"               # use "en-us" for am_* voices
+  kokoro_voice: "am_adam"            # American male. Others: bm_george, am_michael, am_fenrir, bm_lewis
+  kokoro_lang: "en-us"               # use "en-gb" for bm_* voices
   speed: 1.08
   edge_voice: "en-US-AndrewMultilingualNeural"
   elevenlabs_voice_id: "pNInz6obpgDQGcFmaJgB"
