@@ -234,7 +234,8 @@ def plan(post: dict, cfg: dict, work: Path) -> tuple[dict, list, "voice.np.ndarr
     events += [(speech_end - 0.1, "whoosh", 0.7), (speech_end + 0.3, "impact", 0.55)]
 
     data = {"theme": theme, "series": pillar.get("label", cfg["page_name"]), "handle": cfg["handle"],
-            "outroLine": cfg.get("outro_line", "Real engineering stories, every day."),
+            "outroLine": (f"\u201c{post['comment_prompt'].strip()}\u201d  Comment below \u2193"
+                          if post.get("comment_prompt") else cfg.get("outro_line", "Real engineering stories, every day.")),
             "total": total, "speechEnd": speech_end, "scenes": out_scenes,
             "groups": _caption_groups(words), "impulses": impulses, "flashes": flashes,
             "preload": list(img_uri.values()), "has3d": any(s.get("set") for s in scenes),
