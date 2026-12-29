@@ -359,9 +359,21 @@ def _call_pollinations(prompt: str) -> str:
 _call_llm_primary = call_llm
 
 
-def call_llm(cfg: dict, prompt: str) -> str:  # noqa: F811 — wraps the primary with a free fallback
-    try:
-        return _call_llm_primary(cfg, prompt)
-    except Exception as e:
-        print(f"Primary LLM failed ({str(e)[:160]}); falling back to Pollinations.")
-        return _call_pollinations(prompt)
+def call_llm(cfg: dict, prompt: str) -> str:  # noqa: F811 — primary writer with a time limit, then free fallback
+    import threading
+    box = {}
+
+    def run():
+        try:
+            box["text"] = _call_llm_primary(cfg, prompt)
+        except Exception as e:  # noqa: BLE001
+            box["err"] = e
+
+    t = threading.Thread(target=run, daemon=True)
+    t.start()
+    t.join(timeout=int(os.environ.get("LLM_PRIMARY_BUDGET", "360")))
+    if "text" in box:
+        return box["text"]
+    why = box.get("err") or "took longer than the time limit"
+    print(f"Primary LLM failed ({str(why)[:160]}); falling back to Pollinations.")
+    return _call_pollinations(prompt)
