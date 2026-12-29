@@ -320,3 +320,48 @@ def generate_post(cfg: dict, pillar: str, src: Source, attempts: int = 2) -> dic
         except (ValueError, KeyError, json.JSONDecodeError) as e:
             last = e
     raise RuntimeError(f"Could not generate a valid post: {last}")
+
+
+# ── free fallback writer ───────────────────────────────────
+def _call_pollinations(prompt: str) -> str:
+    """Pollinations (free, OpenAI-compatible). Used when Gemini/Anthropic is down or out of quota."""
+    key = os.environ.get("POLLINATIONS_KEY", "")
+    endpoints = []
+    if key:
+        endpoints.append(("https://gen.pollinations.ai/v1/chat/completions", {"Authorization": f"Bearer {key}"}))
+    endpoints += [("https://text.pollinations.ai/openai", {}),
+                  ("https://gen.pollinations.ai/v1/chat/completions", {})]
+    last = None
+    for model in ("openai", "openai-large", "mistral"):
+        for url, headers in endpoints:
+            for attempt in range(3):
+                try:
+                    r = requests.post(url, headers={**headers, "content-type": "application/json"},
+                                      json={"model": model, "temperature": 0.6,
+                                            "messages": [{"role": "user", "content": prompt}]},
+                                      timeout=240)
+                    if r.status_code == 200:
+                        txt = r.json()["choices"][0]["message"]["content"]
+                        if txt and "{" in txt:
+                            print(f"Wrote with Pollinations ({model}).")
+                            return txt
+                    last = f"{r.status_code} {r.text[:200]}"
+                    if r.status_code in (429, 500, 502, 503, 504):
+                        time.sleep(20 * (attempt + 1))
+                        continue
+                    break
+                except (requests.RequestException, KeyError, ValueError) as e:
+                    last = str(e)
+                    time.sleep(15)
+    raise RuntimeError(f"Pollinations fallback failed: {last}")
+
+
+_call_llm_primary = call_llm
+
+
+def call_llm(cfg: dict, prompt: str) -> str:  # noqa: F811 — wraps the primary with a free fallback
+    try:
+        return _call_llm_primary(cfg, prompt)
+    except Exception as e:
+        print(f"Primary LLM failed ({str(e)[:160]}); falling back to Pollinations.")
+        return _call_pollinations(prompt)
