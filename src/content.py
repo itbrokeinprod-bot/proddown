@@ -18,7 +18,8 @@ SCHEMA = """Return ONLY valid JSON (no markdown fences) in exactly this shape:
     {"heading": "max 7 words", "body": "max 45 words; wrap 1-3 key terms in **double asterisks**", "code": "optional: a real command/config/code line from the source, max 5 lines, else empty string"}
   ],
   "cta": "closing line for the last slide, max 14 words",
-  "caption": "Instagram caption: 2-4 short paragraphs telling the story, ending with a question that invites comments. No hashtags here.",
+  "comment_prompt": "max 8 words: a question viewers answer in the comments, e.g. 'Ever shipped a regex this scary?'",
+  "caption": "Instagram caption: first line = the hook; then 2-4 short paragraphs telling the story, ending with the comment_prompt question. No hashtags here.",
   "hashtags": ["#tag", "..."],
   "yt_title": "YouTube Shorts title, max 80 characters, curiosity-driven, no hashtags",
   "yt_description": "2-3 sentence YouTube description",
@@ -63,8 +64,17 @@ HARD RULES:
 REEL SCRIPT RULES (this becomes an animated, voiced video; the example above lists every scene type):
 - 7 to 9 scenes, total narration 110-150 words (about 50 seconds spoken). Each scene's
   narration is 1-2 short spoken sentences; the animation on screen must MATCH what is being said.
-- Scene 1 is ALWAYS "hook": narration max 14 words that creates tension or surprise; the headline
-  is the on-screen version of it. Last scene is ALWAYS "lesson".
+- Scene 1 is ALWAYS "hook". It decides whether people keep watching, so it must land in the first
+  2 seconds: narration max 12 words, no greeting, never "Did you know" or "In this video". Use ONE pattern:
+  (a) tiny cause, huge effect ("One typo took down half the internet."),
+  (b) the most shocking number from the source, up front,
+  (c) talk to the viewer ("You've run this command. It took down GitHub."),
+  (d) a question that the reel only answers at the end.
+  The headline is the on-screen version of it, max 6 words.
+- Around the middle, start ONE scene's narration with a short re-hook that pulls people forward,
+  e.g. "But that wasn't the worst part." or "Then it got worse." (only if it's true).
+- Last scene is ALWAYS "lesson": the takeaway in one line, then end the narration by asking the
+  comment_prompt question out loud, naturally.
 - "shot" scenes are 3D story moments acted by the page's robot engineer (our recurring character):
   datacenter = server aisle (fail_wave: racks die in a wave; recover: lights come back),
   desk = robot at a desk with a monitor, monitor = close-up of that screen (overshoot: a progress
@@ -209,6 +219,7 @@ def validate(post: dict, cfg: dict) -> dict:
     post.setdefault("topic", post["hook"].replace("*", ""))
     post.setdefault("subhook", "")
     post.setdefault("cta", "Follow for real engineering stories.")
+    post.setdefault("comment_prompt", "")
     post.setdefault("yt_title", post["topic"])
     post.setdefault("yt_description", "")
     post.setdefault("yt_tags", [h.lstrip("#") for h in post["hashtags"]])
