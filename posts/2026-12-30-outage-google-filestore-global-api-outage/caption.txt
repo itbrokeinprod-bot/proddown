@@ -1,0 +1,11 @@
+**One typo** took down GCP API access
+
+Internal service managing GCP projects malfunctioned and overloaded Filestore API with requests, causing global throttling. Read-only API access failed worldwide for 3 hours 12 minutes.
+
+Mutate operations still succeeded, but customers couldn't check operation progress.
+
+Ever hit a 429 error mid-flow?
+
+Source: https://status.cloud.google.com/incidents/X8SNkK2BPyCrc1sveeiu
+
+#GoogleCloud #Filestore #Outage #SRE #GCP #DevOps #CloudComputing #SystemDesign

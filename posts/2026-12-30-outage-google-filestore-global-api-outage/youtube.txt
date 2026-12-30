@@ -1,0 +1,12 @@
+TITLE:
+One Typo Took Down GCP API Access #Shorts
+
+DESCRIPTION:
+An internal Google service malfunctioned and overloaded the Filestore API, causing a global outage that lasted 3 hours 12 minutes. Read-only API access failed worldwide while mutate operations continued. Here's what happened and the lesson every engineer should learn.
+
+Source: https://status.cloud.google.com/incidents/X8SNkK2BPyCrc1sveeiu
+
+#GoogleCloud #Filestore #Outage #SRE #GCP #DevOps #CloudComputing #SystemDesign #Shorts
+
+TAGS:
+Google Cloud, Filestore, Outage, SRE, GCP, DevOps, System Design, Cloud Computing

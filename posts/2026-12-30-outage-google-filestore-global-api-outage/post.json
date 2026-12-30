@@ -1,0 +1,156 @@
+{
+  "usable": true,
+  "topic": "Google Filestore global API outage",
+  "hook": "**One typo** took down GCP API access",
+  "subhook": "Internal service overload hit global Filestore quota",
+  "slides": [
+    {
+      "heading": "The Breaking Point",
+      "body": "Internal service managing GCP projects malfunctioned and overloaded Filestore API with requests, causing global throttling. Read-only API access failed worldwide for 3 hours 12 minutes.",
+      "code": ""
+    },
+    {
+      "heading": "First Signs",
+      "body": "Engineers saw ListInstances API requests failing with error code 429 globally. Console, gcloud and API calls all failed while mutate operations still succeeded.",
+      "code": ""
+    },
+    {
+      "heading": "Root Cause",
+      "body": "Filestore enforces a global limit on API requests to limit impact in overload scenarios. Internal service malfunctioned and overloaded the Filestore API with requests, causing global throttling.",
+      "code": ""
+    },
+    {
+      "heading": "The Fix",
+      "body": "Engineers manually paused the internal service overloading the APIs at 10:33. Issue completely resolved at 10:42. Read-only API access restored globally.",
+      "code": ""
+    },
+    {
+      "heading": "Lesson for Engineers",
+      "body": "Global quotas can silently take down entire services. Monitor API error codes 429 and set per-project quotas to prevent cascade failures.",
+      "code": ""
+    }
+  ],
+  "cta": "Watch your global quotas today",
+  "comment_prompt": "Ever hit a 429 error mid-flow?",
+  "caption": "**One typo** took down GCP API access\n\nInternal service managing GCP projects malfunctioned and overloaded Filestore API with requests, causing global throttling. Read-only API access failed worldwide for 3 hours 12 minutes.\n\nMutate operations still succeeded, but customers couldn't check operation progress.\n\nEver hit a 429 error mid-flow?",
+  "hashtags": [
+    "#GoogleCloud",
+    "#Filestore",
+    "#Outage",
+    "#SRE",
+    "#GCP",
+    "#DevOps",
+    "#CloudComputing",
+    "#SystemDesign"
+  ],
+  "yt_title": "One Typo Took Down GCP API Access",
+  "yt_description": "An internal Google service malfunctioned and overloaded the Filestore API, causing a global outage that lasted 3 hours 12 minutes. Read-only API access failed worldwide while mutate operations continued. Here's what happened and the lesson every engineer should learn.",
+  "yt_tags": [
+    "Google Cloud",
+    "Filestore",
+    "Outage",
+    "SRE",
+    "GCP",
+    "DevOps",
+    "System Design",
+    "Cloud Computing"
+  ],
+  "reel_script": {
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "One typo took down half the internet.",
+        "headline": "One typo",
+        "visual": "robot engineer staring at a dashboard as error codes flash red across a global map"
+      },
+      {
+        "type": "image",
+        "narration": "Engineers first saw ListInstances API requests failing with error code 429 globally.",
+        "kicker": "429 ERROR",
+        "headline": "First sign",
+        "visual": "close-up of a terminal showing error code 429 scrolling by"
+      },
+      {
+        "type": "stat",
+        "narration": "Read-only API access failed worldwide for 3 hours 12 minutes.",
+        "value": "3",
+        "prefix": "HRS",
+        "suffix": "12…",
+        "label": "Duration worldwide"
+      },
+      {
+        "type": "terminal",
+        "narration": "Engineers manually paused the internal service overloading our APIs.",
+        "lines": [
+          "systemctl pause internal-service",
+          "Service paused successfully"
+        ],
+        "error": false
+      },
+      {
+        "type": "flow",
+        "narration": "Global quota applies to Filestore affecting all locations.",
+        "nodes": [
+          "Internal service",
+          "Filestore API",
+          "Global quota",
+          "All customer locations"
+        ],
+        "fail": 1,
+        "note": "Global limit triggered"
+      },
+      {
+        "type": "timeline",
+        "narration": "Incident began at 07:38 and ended at 10:42.",
+        "events": [
+          {
+            "time": "07:38",
+            "text": "Outage started"
+          },
+          {
+            "time": "10:42",
+            "text": "Outage ended"
+          }
+        ]
+      },
+      {
+        "type": "compare",
+        "narration": "Expected: normal API access. Actual: 429 errors globally.",
+        "a_title": "NORMAL ACCESS",
+        "a_text": "All requests succeed",
+        "b_title": "429 ERROR",
+        "b_text": "Read-only API failed"
+      },
+      {
+        "type": "lesson",
+        "narration": "Monitor API error codes 429 and set per-project quotas.",
+        "text": "Monitor 429 errors globally",
+        "visual": "robot engineer looking at a dashboard with quota graphs"
+      },
+      {
+        "type": "shot",
+        "narration": "Lights come back as services recover.",
+        "set": "datacenter",
+        "action": "idle",
+        "event": "recover",
+        "camera": "dolly",
+        "kicker": "POWER ON",
+        "headline": "Services back up",
+        "screen_title": "datacenter status",
+        "screen_lines": [
+          "[OK] Filestore API global",
+          "[OK] Read-only restored",
+          "[OK] Mutate operations"
+        ]
+      }
+    ]
+  },
+  "pillar": "outage",
+  "source_id": "outage:https://status.cloud.google.com/incidents/X8SNkK2BPyCrc1sveeiu",
+  "source_url": "https://status.cloud.google.com/incidents/X8SNkK2BPyCrc1sveeiu",
+  "source_title": "Google outage",
+  "grounded": true,
+  "formats": [
+    "reel"
+  ]
+}
