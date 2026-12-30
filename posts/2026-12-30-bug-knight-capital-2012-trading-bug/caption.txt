@@ -1,0 +1,13 @@
+How dead code lost **$440 million** in 45 minutes
+
+In August 2012, Knight Capital was the largest equity trader in the US, handling roughly 17% of NYSE volume. While rolling out a new update, an engineer deployed code to seven routing servers—but completely missed the eighth.
+
+Worse, the update repurposed an old feature flag. On that forgotten eighth server, the flag re-activated 'Power Peg'—dead code whose tracking logic had been stripped out years prior. The server began executing trades in an endless loop, believing orders were never fulfilled.
+
+In just 45 minutes, it executed 4 million trades across 154 stocks, racking up a $440 million [approx ₹2,400 crore] loss and erasing 75% of the company's equity value.
+
+Ever seen dead code wake up in prod?
+
+Source: https://en.wikipedia.org/wiki/Knight_Capital_Group
+
+#KnightCapital #DevOps #SoftwareEngineering #TradingSystems #SystemDesign #TechHorrorStories #CodingMistakes #DeadCode #Programming #FinTech #BugBounty #ProdDown

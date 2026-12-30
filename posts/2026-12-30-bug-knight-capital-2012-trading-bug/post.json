@@ -1,0 +1,157 @@
+{
+  "usable": true,
+  "topic": "Knight Capital 2012 Trading Bug",
+  "hook": "How dead code lost **$440 million** in 45 minutes",
+  "subhook": "A forgotten server and a recycled flag destroyed Wall Street's largest trader.",
+  "slides": [
+    {
+      "heading": "Wall Street's biggest equity market maker",
+      "body": "In 2012, Knight Capital handled nearly **17% of NYSE trades**. To roll out a new Retail Liquidity Program, technicians prepared to update their eight **SMARS routing servers**.",
+      "code": ""
+    },
+    {
+      "heading": "The eighth server was forgotten",
+      "body": "A technician copied the new code to seven servers, but **forgot server eight**. Worse, the new release repurposed an old configuration flag that previously triggered obsolete code called **Power Peg**.",
+      "code": ""
+    },
+    {
+      "heading": "Dead code awakened in production",
+      "body": "When server eight received the repurposed flag, it ran the deprecated **Power Peg code**. But its fulfillment-tracking logic had been altered years ago, so the server assumed trades never finished and **kept buying indefinitely**.",
+      "code": ""
+    },
+    {
+      "heading": "45 minutes of pure market chaos",
+      "body": "For 212 incoming orders, the rogue server blasted millions of child orders. It executed **4 million trades** across 154 stocks, driving one stock from $3.50 to $14.76 in just **45 minutes**.",
+      "code": ""
+    },
+    {
+      "heading": "A $440 million disaster",
+      "body": "Knight took a pre-tax loss of **$440 million** [approx ₹2,400 crore]. Their stock crashed over 70%, wiping out their equity and forcing an emergency buyout. Ek deployment mistake, aur pura firm khatam.",
+      "code": ""
+    },
+    {
+      "heading": "Delete deprecated code completely",
+      "body": "Never reuse old flags on dead routines. If code is deprecated, **delete it entirely**. And never rely on manual, server-by-server deployment steps for critical production systems.",
+      "code": ""
+    }
+  ],
+  "cta": "Follow Prod Down for real engineering failure breakdowns.",
+  "comment_prompt": "Ever seen dead code wake up in prod?",
+  "caption": "How dead code lost **$440 million** in 45 minutes\n\nIn August 2012, Knight Capital was the largest equity trader in the US, handling roughly 17% of NYSE volume. While rolling out a new update, an engineer deployed code to seven routing servers—but completely missed the eighth.\n\nWorse, the update repurposed an old feature flag. On that forgotten eighth server, the flag re-activated 'Power Peg'—dead code whose tracking logic had been stripped out years prior. The server began executing trades in an endless loop, believing orders were never fulfilled.\n\nIn just 45 minutes, it executed 4 million trades across 154 stocks, racking up a $440 million [approx ₹2,400 crore] loss and erasing 75% of the company's equity value.\n\nEver seen dead code wake up in prod?",
+  "hashtags": [
+    "#KnightCapital",
+    "#DevOps",
+    "#SoftwareEngineering",
+    "#TradingSystems",
+    "#SystemDesign",
+    "#TechHorrorStories",
+    "#CodingMistakes",
+    "#DeadCode",
+    "#Programming",
+    "#FinTech",
+    "#BugBounty",
+    "#ProdDown"
+  ],
+  "yt_title": "How Dead Code Lost $440 Million in 45 Minutes",
+  "yt_description": "In 2012, Knight Capital lost $440 million in under an hour after a manual deployment missed one server and revived dead code. Here is the technical breakdown of Wall Street's most expensive software bug.",
+  "yt_tags": [
+    "knight capital",
+    "software bug",
+    "trading glitch",
+    "devops fail",
+    "programming disaster",
+    "system design",
+    "coding errors"
+  ],
+  "reel_script": {
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "One skipped server cost a Wall Street firm 440 million dollars.",
+        "headline": "$440M **Lost in 45 Mins**",
+        "visual": "Cinematic low-angle shot of glowing red algorithmic trading servers in a darkened datacenter"
+      },
+      {
+        "type": "shot",
+        "narration": "On August 1, 2012, an engineer deployed new trading software across seven servers, but forgot the eighth.",
+        "set": "desk",
+        "action": "type",
+        "camera": "push",
+        "kicker": "THE DEPLOYMENT",
+        "headline": "Deploying SMARS",
+        "screen_title": "Cluster Deployment",
+        "screen_lines": [
+          "deploying server 01-07... OK",
+          "server 08: skipped"
+        ],
+        "event": "none"
+      },
+      {
+        "type": "compare",
+        "narration": "That eighth server still ran old Power Peg code, triggered by a repurposed flag.",
+        "a_title": "NEW CODE",
+        "a_text": "Retail Liquidity Program",
+        "b_title": "OLD SERVER",
+        "b_text": "Deprecated Power Peg code"
+      },
+      {
+        "type": "flow",
+        "narration": "Because fulfillment tracking was altered years earlier, the server thought orders never completed, buying endlessly.",
+        "nodes": [
+          "Repurposed Flag",
+          "Power Peg Runs",
+          "Record Fulfillment",
+          "Endless Loop"
+        ],
+        "fail": 2,
+        "note": "Fulfillment check was missing"
+      },
+      {
+        "type": "shot",
+        "narration": "Then it got worse. The rogue server unleashed four million trades across 154 stocks in 45 minutes.",
+        "set": "controlroom",
+        "action": "shocked",
+        "event": "alarm",
+        "camera": "handheld",
+        "kicker": "MARKET CHAOS",
+        "headline": "4M Executions",
+        "screen_title": "",
+        "screen_lines": []
+      },
+      {
+        "type": "stat",
+        "narration": "The company lost 440 million dollars before anyone could shut it down.",
+        "value": "440",
+        "prefix": "$",
+        "suffix": "M",
+        "label": "Pre-tax trading loss"
+      },
+      {
+        "type": "shot",
+        "narration": "Their stock collapsed by 75 percent, forcing the company into an emergency buyout.",
+        "set": "datacenter",
+        "action": "fall",
+        "event": "screens_down",
+        "camera": "low",
+        "kicker": "COLLAPSE",
+        "headline": "Equity wiped out",
+        "screen_title": "",
+        "screen_lines": []
+      },
+      {
+        "type": "lesson",
+        "narration": "Never repurpose flags and always delete dead code. Have you ever seen dead code wake up in production?",
+        "text": "Always **delete dead code** completely",
+        "visual": "A single server blade removed from a rack, with dead glowing wires fading to black"
+      }
+    ]
+  },
+  "pillar": "bug",
+  "source_id": "bug:Knight Capital Group",
+  "source_url": "https://en.wikipedia.org/wiki/Knight_Capital_Group",
+  "source_title": "Knight Capital Group",
+  "grounded": true,
+  "formats": [
+    "reel"
+  ]
+}

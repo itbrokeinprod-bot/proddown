@@ -47,5 +47,18 @@
     "errors": [
       "Instagram reel: POST 17841420788745436/media failed (400): {'error': {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'A_jEB-3TSVrN45KSAjt_yOy'}}"
     ]
+  },
+  {
+    "date": "2026-12-30",
+    "pillar": "bug",
+    "source_id": "bug:Knight Capital Group",
+    "topic": "Knight Capital 2012 Trading Bug",
+    "formats": [
+      "reel"
+    ],
+    "folder": "posts/2026-12-30-bug-knight-capital-2012-trading-bug",
+    "issue": "",
+    "published": false,
+    "results": {}
   }
 ]

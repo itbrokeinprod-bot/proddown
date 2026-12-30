@@ -1,0 +1,12 @@
+TITLE:
+How Dead Code Lost $440 Million in 45 Minutes #Shorts
+
+DESCRIPTION:
+In 2012, Knight Capital lost $440 million in under an hour after a manual deployment missed one server and revived dead code. Here is the technical breakdown of Wall Street's most expensive software bug.
+
+Source: https://en.wikipedia.org/wiki/Knight_Capital_Group
+
+#KnightCapital #DevOps #SoftwareEngineering #TradingSystems #SystemDesign #TechHorrorStories #CodingMistakes #DeadCode #Shorts
+
+TAGS:
+knight capital, software bug, trading glitch, devops fail, programming disaster, system design, coding errors
