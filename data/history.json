@@ -77,6 +77,11 @@
     "folder": "posts/2026-12-30-outage-google-filestore-global-api-outage",
     "issue": "",
     "published": false,
-    "results": {}
+    "results": {
+      "youtube": "manual"
+    },
+    "errors": [
+      "Instagram reel: POST 17841420788745436/media failed (400): {'error': {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'AYV799aK8PTW7JSTV36ZMEm'}}"
+    ]
   }
 ]
