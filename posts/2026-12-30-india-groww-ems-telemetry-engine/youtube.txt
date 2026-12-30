@@ -1,0 +1,12 @@
+TITLE:
+How Groww Cut Telemetry Costs by 70% at Scale #Shorts
+
+DESCRIPTION:
+Groww replaced third-party analytics vendors with EMS, an in-house telemetry platform powered by Protobuf and Spark Streaming. Here is how they cut latency by 99% and slashed monthly costs by 70%.
+
+Source: https://tech.groww.in/ems-from-app-to-datalake-companion-ffda06de657e?source=rss----bd82497d8ec5---4
+
+#Groww #SystemDesign #DataEngineering #FintechArchitecture #SparkStreaming #Protobuf #BigData #DevOps #Shorts
+
+TAGS:
+groww, telemetry, spark streaming, data engineering, system design, protobuf, software engineering, datalake, fintech

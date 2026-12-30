@@ -1,0 +1,13 @@
+How Groww cut telemetry bills by over 70%
+
+When mobile users hit silent bugs during app rollouts, third-party vendor dashboards showed zero alarms. The analytics warehouse was delayed by twelve hours, and nobody could correlate app versions with funnel outcomes without manual spreadsheet exports.
+
+During peak market trading hours, renting those bloated analytics pipes cost a fortune. So Groww built EMS, an in-house telemetry platform that unified events, traces, and logs under a single type-safe contract.
+
+Using an envelope proto with raw byte payloads and Spark Streaming fan-out, they cut datalake latency from 12 hours to seconds while reducing monthly telemetry costs by over 70%.
+
+Build in-house or rent vendors?
+
+Source: https://tech.groww.in/ems-from-app-to-datalake-companion-ffda06de657e?source=rss----bd82497d8ec5---4
+
+#Groww #SystemDesign #DataEngineering #FintechArchitecture #SparkStreaming #Protobuf #BigData #DevOps #SoftwareEngineering #TechArchitecture #BackendEngineering #ScaleEngineering

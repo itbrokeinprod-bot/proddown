@@ -1,0 +1,169 @@
+{
+  "usable": true,
+  "topic": "Groww EMS Telemetry Engine",
+  "hook": "How Groww cut telemetry bills by **over 70%**",
+  "subhook": "Replacing vendor analytics with an in-house real-time pipeline",
+  "slides": [
+    {
+      "heading": "The 12-hour vendor blindspot",
+      "body": "When users hit a blank screen, third-party dashboards showed clean metrics. Third-party vendors delayed data by **twelve hours**, and no tool tied app version, funnel step, and outcome together. Diagnosing silent drops required manual reconciliation.",
+      "code": ""
+    },
+    {
+      "heading": "Peak market hour traffic bursts",
+      "body": "Groww needed real-time telemetry during heavy **peak market hours**. Rented vendor tools cost a fortune. Even worse, funneling different events through shared streams forced wide schemas, bloating payloads with null fields.",
+      "code": ""
+    },
+    {
+      "heading": "Generated type-safe contracts",
+      "body": "Groww built EMS. A central control plane manages event schemas. Publishing generates **versioned Protobuf packages** shipped to an internal registry. Client apps compile directly against generated types, keeping older binaries fully backwards compatible.",
+      "code": "track(\n  'HomeScreenView',\n  HomeScreenView.encode({ layoutId }).finish()\n)"
+    },
+    {
+      "heading": "The EventHead envelope trick",
+      "body": "The SDK batches events in memory and flushes over HTTP. To avoid redeploying the gateway on every schema update, the wire envelope leaves dynamic payloads as raw **bytes event_bytes**.",
+      "code": "message Event {\n  string event_name = 1;\n  int64 event_ts = 2;\n  bytes event_bytes = 5;\n}"
+    },
+    {
+      "heading": "Spark fan-out by event name",
+      "body": "A **Spark Streaming** distribution service receives the envelope, explodes the array, and splits streams by event_name. Raw bytes are decoded only against each event's specific descriptor, completely eliminating shared-stream schema bloating.",
+      "code": ""
+    },
+    {
+      "heading": "99% faster time to lake",
+      "body": "Events land in a columnar, **partition-prunable** datalake in seconds via micro-batches. Datalake latency dropped by over 99%, while slashing monthly telemetry spend by over 70%.",
+      "code": ""
+    }
+  ],
+  "cta": "Follow Prod Down for how Indian tech actually runs.",
+  "comment_prompt": "Build in-house or rent vendors?",
+  "caption": "How Groww cut telemetry bills by over 70%\n\nWhen mobile users hit silent bugs during app rollouts, third-party vendor dashboards showed zero alarms. The analytics warehouse was delayed by twelve hours, and nobody could correlate app versions with funnel outcomes without manual spreadsheet exports.\n\nDuring peak market trading hours, renting those bloated analytics pipes cost a fortune. So Groww built EMS, an in-house telemetry platform that unified events, traces, and logs under a single type-safe contract.\n\nUsing an envelope proto with raw byte payloads and Spark Streaming fan-out, they cut datalake latency from 12 hours to seconds while reducing monthly telemetry costs by over 70%.\n\nBuild in-house or rent vendors?",
+  "hashtags": [
+    "#Groww",
+    "#SystemDesign",
+    "#DataEngineering",
+    "#FintechArchitecture",
+    "#SparkStreaming",
+    "#Protobuf",
+    "#BigData",
+    "#DevOps",
+    "#SoftwareEngineering",
+    "#TechArchitecture",
+    "#BackendEngineering",
+    "#ScaleEngineering"
+  ],
+  "yt_title": "How Groww Cut Telemetry Costs by 70% at Scale",
+  "yt_description": "Groww replaced third-party analytics vendors with EMS, an in-house telemetry platform powered by Protobuf and Spark Streaming. Here is how they cut latency by 99% and slashed monthly costs by 70%.",
+  "yt_tags": [
+    "groww",
+    "telemetry",
+    "spark streaming",
+    "data engineering",
+    "system design",
+    "protobuf",
+    "software engineering",
+    "datalake",
+    "fintech"
+  ],
+  "reel_script": {
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "Groww cut telemetry costs by 70% while handling peak market crashes.",
+        "headline": "Slashing **70% telemetry costs**",
+        "visual": "Cinematic shot of mobile trading chart glowing red in a dark high-tech server vault, dramatic blue and orange lighting"
+      },
+      {
+        "type": "compare",
+        "narration": "Their old analytics vendor delayed data by twelve hours, leaving silent app failures completely untracked.",
+        "a_title": "OLD VENDOR",
+        "a_text": "12 hour batch delay",
+        "b_title": "REALITY",
+        "b_text": "Silent user dropoffs untracked"
+      },
+      {
+        "type": "shot",
+        "narration": "Then market hours hit, and millions of concurrent stock traders overwhelmed the third-party pipelines.",
+        "set": "controlroom",
+        "action": "shocked",
+        "event": "alarm",
+        "camera": "push",
+        "kicker": "MARKET PEAK",
+        "headline": "Vendor pipes choke",
+        "screen_title": "",
+        "screen_lines": []
+      },
+      {
+        "type": "stat",
+        "narration": "So Groww replaced third-party tools with an in-house engine called EMS, slashing latency by 99%.",
+        "value": "99",
+        "prefix": "",
+        "suffix": "%",
+        "label": "Latency to lake cut"
+      },
+      {
+        "type": "flow",
+        "narration": "The app SDK wraps events inside a single Protobuf envelope called EventHead before hitting the gateway.",
+        "nodes": [
+          "App Tap",
+          "Proto SDK",
+          "EventHead",
+          "Gateway"
+        ],
+        "fail": null,
+        "note": "One type-safe envelope"
+      },
+      {
+        "type": "shot",
+        "narration": "But that wasn't the clever part. How do you stream wildly different payloads without redeploying the gateway?",
+        "set": "desk",
+        "action": "type",
+        "event": "none",
+        "camera": "orbit",
+        "kicker": "THE ARCHITECTURE",
+        "headline": "Dynamic payload trick",
+        "screen_title": "event_head.proto",
+        "screen_lines": [
+          "message Event {",
+          "string event_name = 1;",
+          "bytes event_bytes = 5;",
+          "}"
+        ]
+      },
+      {
+        "type": "flow",
+        "narration": "They stored payloads as raw bytes, letting Spark Streaming fan out events by name and decode them independently.",
+        "nodes": [
+          "Gateway",
+          "Spark Fan-out",
+          "Split by Name",
+          "Datalake Sink"
+        ],
+        "fail": null,
+        "note": "Zero schema widening"
+      },
+      {
+        "type": "stat",
+        "narration": "Now, user taps hit datalake tables in seconds while running at 70% lower monthly spend.",
+        "value": "70",
+        "prefix": "",
+        "suffix": "%",
+        "label": "Monthly spend cut"
+      },
+      {
+        "type": "lesson",
+        "narration": "Own your telemetry pipeline when vendor bills outpace business scale. Would you build this in-house?",
+        "text": "Own your **data pipeline**",
+        "visual": "A gleaming robotic datalake processor glowing with real-time streaming pulses, wide cinematic shot"
+      }
+    ]
+  },
+  "pillar": "india",
+  "source_id": "india:https://tech.groww.in/ems-from-app-to-datalake-companion-ffda06de657e?source=rss----bd82497d8ec5---4",
+  "source_url": "https://tech.groww.in/ems-from-app-to-datalake-companion-ffda06de657e?source=rss----bd82497d8ec5---4",
+  "source_title": "EMS: From app to Datalake Companion",
+  "grounded": true,
+  "formats": [
+    "reel"
+  ]
+}
