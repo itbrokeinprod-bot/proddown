@@ -1,0 +1,158 @@
+{
+  "usable": true,
+  "topic": "Google Cloud global Service Control outage 2025",
+  "hook": "How **blank fields** broke Google Cloud globally",
+  "subhook": "A null pointer crash loop and a thundering herd",
+  "slides": [
+    {
+      "heading": "Global 503 errors hit Google Cloud",
+      "body": "On June 12, 2025, external API requests to **Google Cloud** and Google Workspace began failing worldwide with **503 errors**. Core services from Cloud Run to BigQuery were impacted simultaneously across almost every global region.",
+      "code": ""
+    },
+    {
+      "heading": "The heart: Service Control",
+      "body": "Every incoming API request is authorized and quota-checked by **Service Control**. Each region runs Service Control binaries that read quota policies from regional **Spanner tables**, which replicate metadata globally within seconds.",
+      "code": ""
+    },
+    {
+      "heading": "A dormant bug waiting to fire",
+      "body": "Two weeks earlier, Google rolled out a binary update with new quota checks. But the code lacked **error handling** and had no **feature flag**. Crucially, the code path was never exercised during rollout because it required a specific policy change.",
+      "code": ""
+    },
+    {
+      "heading": "Blank fields trigger a crash loop",
+      "body": "At 10:45 AM PDT, a policy update with **unintended blank fields** was pushed. As Spanner synced globally, Service Control evaluated the blank data, hit an unhandled **null pointer exception**, and crash-looped across every single region.",
+      "code": ""
+    },
+    {
+      "heading": "The red button and thundering herd",
+      "body": "SREs deployed a **red-button** bypass in 40 minutes. But in us-central-1, restarting tasks created a **thundering herd** on underlying Spanner tables. Without randomized exponential backoff, recovery took an extra two hours and forty minutes.",
+      "code": ""
+    },
+    {
+      "heading": "The architecture lesson",
+      "body": "Never push critical changes without **feature flags** and null checks. And when your services restart at scale, always implement **randomized exponential backoff** to avoid crushing your own databases. Production me basic safety rules matter.",
+      "code": ""
+    }
+  ],
+  "cta": "Follow Prod Down for deep dives into real production postmortems.",
+  "comment_prompt": "Does your team flag-gate every code path?",
+  "caption": "How blank fields broke Google Cloud globally.\n\nOn June 12, 2025, external API requests across Google Cloud and Google Workspace began failing worldwide with 503 errors. The issue traced back to Service Control, the regional system responsible for authorizing and quota-checking every API call.\n\nA policy change containing unintended blank fields replicated globally across Spanner within seconds. Service Control binaries tried to read the data, hit an unhandled null pointer exception on an unflagged code path, and entered an immediate global crash loop.\n\nWhile engineers hit a red-button switch to bypass the broken check in 40 minutes, us-central-1 took up to 2 hours and 40 minutes to recover after restarting tasks triggered a massive thundering herd against Spanner.\n\nDoes your team flag-gate every code path?",
+  "hashtags": [
+    "#googlecloud",
+    "#gcp",
+    "#systemdesign",
+    "#softwareengineering",
+    "#devops",
+    "#sre",
+    "#cloudcomputing",
+    "#distributedsystems",
+    "#outage",
+    "#backenddeveloper",
+    "#postmortem",
+    "#techincident"
+  ],
+  "yt_title": "How Blank Fields Took Down Google Cloud Globally",
+  "yt_description": "A policy update containing unintended blank fields triggered a null pointer exception in Google's Service Control, causing a global crash loop and a thundering herd.",
+  "yt_tags": [
+    "google cloud outage",
+    "gcp down",
+    "service control",
+    "null pointer exception",
+    "thundering herd",
+    "system design",
+    "site reliability engineering"
+  ],
+  "reel_script": {
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "A few blank fields crashed Google Cloud across the globe.",
+        "headline": "Blank Fields **Broke Google**",
+        "visual": "Cinematic wide shot of a futuristic glowing server grid flashing red as connections shatter into darkness."
+      },
+      {
+        "type": "shot",
+        "narration": "On June 12, external API requests worldwide suddenly returned 503 errors.",
+        "set": "controlroom",
+        "action": "shocked",
+        "event": "screens_down",
+        "camera": "push",
+        "kicker": "GLOBAL 503S",
+        "headline": "APIs Failing Worldwide",
+        "screen_title": "",
+        "screen_lines": []
+      },
+      {
+        "type": "flow",
+        "narration": "Google's Service Control verifies quotas. When a policy update replicated globally, every regional binary crashed.",
+        "nodes": [
+          "Policy Update",
+          "Global Spanner",
+          "Service Control",
+          "API Gateways"
+        ],
+        "fail": 2,
+        "note": "Null pointer crash loop"
+      },
+      {
+        "type": "compare",
+        "narration": "The update contained unintended blank fields. Without proper error handling, an unflagged code path hit a null pointer.",
+        "a_title": "EXPECTED",
+        "a_text": "Valid policy data",
+        "b_title": "ACTUAL",
+        "b_text": "Blank fields crashed binary"
+      },
+      {
+        "type": "shot",
+        "narration": "Engineers triggered a red-button kill switch within 40 minutes to bypass the broken check.",
+        "set": "desk",
+        "action": "type",
+        "event": "none",
+        "camera": "dolly",
+        "kicker": "RED BUTTON",
+        "headline": "Bypassing Quota Path",
+        "screen_title": "Emergency Mitigation",
+        "screen_lines": [
+          "status: root cause identified",
+          "deploying red-button bypass...",
+          "serving path disabled",
+          "initiating rollout"
+        ]
+      },
+      {
+        "type": "shot",
+        "narration": "Then it got worse. Restarting thousands of tasks hit us-central-1 with a massive thundering herd.",
+        "set": "datacenter",
+        "action": "fall",
+        "event": "fail_wave",
+        "camera": "push",
+        "kicker": "THUNDERING HERD",
+        "headline": "Database Overloaded",
+        "screen_title": "",
+        "screen_lines": []
+      },
+      {
+        "type": "stat",
+        "narration": "Without randomized exponential backoff, recovering the largest region took over two and a half hours.",
+        "value": "2.6",
+        "suffix": "HRS",
+        "label": "us-central1 recovery delay",
+        "prefix": ""
+      },
+      {
+        "type": "lesson",
+        "narration": "Feature flags and backoff logic save production when code breaks. Does your team protect every code path with flags?",
+        "text": "Always guard changes with **feature flags**"
+      }
+    ]
+  },
+  "pillar": "outage",
+  "source_id": "outage:https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW",
+  "source_url": "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW",
+  "source_title": "Google outage",
+  "grounded": true,
+  "formats": [
+    "reel"
+  ]
+}

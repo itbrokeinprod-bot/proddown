@@ -1,0 +1,13 @@
+How blank fields broke Google Cloud globally.
+
+On June 12, 2025, external API requests across Google Cloud and Google Workspace began failing worldwide with 503 errors. The issue traced back to Service Control, the regional system responsible for authorizing and quota-checking every API call.
+
+A policy change containing unintended blank fields replicated globally across Spanner within seconds. Service Control binaries tried to read the data, hit an unhandled null pointer exception on an unflagged code path, and entered an immediate global crash loop.
+
+While engineers hit a red-button switch to bypass the broken check in 40 minutes, us-central-1 took up to 2 hours and 40 minutes to recover after restarting tasks triggered a massive thundering herd against Spanner.
+
+Does your team flag-gate every code path?
+
+Source: https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW
+
+#googlecloud #gcp #systemdesign #softwareengineering #devops #sre #cloudcomputing #distributedsystems #outage #backenddeveloper #postmortem #techincident

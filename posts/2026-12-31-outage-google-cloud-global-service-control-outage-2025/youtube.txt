@@ -1,0 +1,12 @@
+TITLE:
+How Blank Fields Took Down Google Cloud Globally #Shorts
+
+DESCRIPTION:
+A policy update containing unintended blank fields triggered a null pointer exception in Google's Service Control, causing a global crash loop and a thundering herd.
+
+Source: https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW
+
+#googlecloud #gcp #systemdesign #softwareengineering #devops #sre #cloudcomputing #distributedsystems #Shorts
+
+TAGS:
+google cloud outage, gcp down, service control, null pointer exception, thundering herd, system design, site reliability engineering

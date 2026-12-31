@@ -137,5 +137,18 @@
     "errors": [
       "Instagram reel: POST 17841420788745436/media failed (400): {'error': {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'ATmtry35bMAksQAP4biYMjK'}}"
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "pillar": "outage",
+    "source_id": "outage:https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW",
+    "topic": "Google Cloud global Service Control outage 2025",
+    "formats": [
+      "reel"
+    ],
+    "folder": "posts/2026-12-31-outage-google-cloud-global-service-control-outage-2025",
+    "issue": "",
+    "published": false,
+    "results": {}
   }
 ]
