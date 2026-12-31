@@ -101,5 +101,18 @@
     "errors": [
       "Instagram reel: POST 17841420788745436/media failed (400): {'error': {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'AL0VeoY_EIqj3NhM_wudTMy'}}"
     ]
+  },
+  {
+    "date": "2026-12-31",
+    "pillar": "cve",
+    "source_id": "cve:CVE-2026-107105",
+    "topic": "Trellix HX Console Auth Bypass CVE-2026-107105",
+    "formats": [
+      "reel"
+    ],
+    "folder": "posts/2026-12-31-cve-trellix-hx-console-auth-bypass-cve-2026-107105",
+    "issue": "",
+    "published": false,
+    "results": {}
   }
 ]
