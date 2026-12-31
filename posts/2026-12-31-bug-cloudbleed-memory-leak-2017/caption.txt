@@ -1,0 +1,11 @@
+How a tiny parser leaked 18 million private sessions.
+
+In February 2017, Google Project Zero researcher Tavis Ormandy spotted something terrifying coming out of Cloudflare edge nodes: raw memory dumps containing auth tokens, cookies, and customer passwords.
+
+A latent buffer overflow had lived inside their Ragel-based parser for years without causing issues. But when Cloudflare introduced a new HTML parser called cf-html, the subtle change in NGINX buffering triggered the memory leak.
+
+Over 18 million HTTP requests leaked raw memory, and search engines even cached the secrets publicly. Do you still audit ancient legacy code?
+
+Source: https://en.wikipedia.org/wiki/Cloudbleed
+
+#cloudbleed #cloudflare #cybersecurity #devops #infosec #bufferoverflow #systemdesign #softwareengineering #projectzero #techbugs #backendengineering #websecurity

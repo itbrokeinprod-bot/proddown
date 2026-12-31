@@ -1,0 +1,121 @@
+{
+  "usable": true,
+  "topic": "Cloudbleed memory leak 2017",
+  "hook": "How a tiny parser leaked **18 million** private sessions",
+  "subhook": "Cloudflare servers dumped passwords and private tokens into search engine caches.",
+  "slides": [
+    {
+      "heading": "The silent leak in memory",
+      "body": "In February 2017, Google Project Zero discovered a massive **buffer overflow** in Cloudflare. Server memory was leaking live customer data directly into HTTP responses across nearly **two million websites**.",
+      "code": ""
+    },
+    {
+      "heading": "The hidden parser flaw",
+      "body": "A latent pointer bug had lived inside Cloudflare's **Ragel-based parser** for years. Old NGINX buffer handling masked it, but rolling out a new parser called **cf-html** subtly changed internal buffering and triggered the leak.",
+      "code": ""
+    },
+    {
+      "heading": "Everything exposed to strangers",
+      "body": "The overflow dumped raw memory containing **cookies, auth tokens**, passwords, and HTTP POST bodies. Anyone receiving a response could see private data belonging to entirely different customers. Poora server state expose ho gaya.",
+      "code": ""
+    },
+    {
+      "heading": "Cached across the web",
+      "body": "Leaked data didn't just vanish into logs. Major **search engines cached** the corrupted pages publicly, indexing authentication tokens, hotel bookings, and Cloudflare's own internal machine-to-machine encryption key.",
+      "code": ""
+    },
+    {
+      "heading": "The staggering scale",
+      "body": "Cloudflare calculated that memory leaked over **18,000,000 times**. Between February 13 and 18, about 1 in every 3,300,000 requests was leaking private server memory before engineers patched the issue.",
+      "code": ""
+    },
+    {
+      "heading": "Legacy code never truly sleeps",
+      "body": "The flaw stayed dormant until modern migrations altered **buffer boundaries**. When rewriting edge infrastructure, legacy dependencies must be audited under new runtime conditions, not just assumed safe.",
+      "code": ""
+    }
+  ],
+  "cta": "Follow Prod Down for real postmortems behind major infrastructure bugs.",
+  "comment_prompt": "Do you still audit ancient legacy code?",
+  "caption": "How a tiny parser leaked 18 million private sessions.\n\nIn February 2017, Google Project Zero researcher Tavis Ormandy spotted something terrifying coming out of Cloudflare edge nodes: raw memory dumps containing auth tokens, cookies, and customer passwords.\n\nA latent buffer overflow had lived inside their Ragel-based parser for years without causing issues. But when Cloudflare introduced a new HTML parser called cf-html, the subtle change in NGINX buffering triggered the memory leak.\n\nOver 18 million HTTP requests leaked raw memory, and search engines even cached the secrets publicly. Do you still audit ancient legacy code?",
+  "hashtags": [
+    "#cloudbleed",
+    "#cloudflare",
+    "#cybersecurity",
+    "#devops",
+    "#infosec",
+    "#bufferoverflow",
+    "#systemdesign",
+    "#softwareengineering",
+    "#projectzero",
+    "#techbugs",
+    "#backendengineering",
+    "#websecurity"
+  ],
+  "yt_title": "How Cloudflare Leaked 18 Million Private Sessions (Cloudbleed)",
+  "yt_description": "In 2017, Cloudflare suffered Cloudbleed, a latent buffer overflow triggered by parser changes that leaked sensitive memory over 18 million times. Here is what happened.",
+  "yt_tags": [
+    "cloudbleed",
+    "cloudflare",
+    "software bug",
+    "cybersecurity",
+    "programming",
+    "buffer overflow",
+    "computer science",
+    "devops"
+  ],
+  "reel_script": {
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "One buffer overflow leaked server memory 18 million times.",
+        "headline": "A leak of **18 million** sessions",
+        "visual": "Dark server room corridor glowing with eerie warning lights and floating translucent data streams breaking apart."
+      },
+      {
+        "type": "flow",
+        "narration": "Cloudflare migrated to a parser called cf-html, which changed how internal NGINX buffers behaved.",
+        "nodes": [
+          "Ragel Parser",
+          "cf-html Rollout",
+          "NGINX Buffers"
+        ],
+        "fail": 2,
+        "note": "Buffer handling changed"
+      },
+      {
+        "type": "list",
+        "narration": "Then it got worse. The leaked memory contained auth tokens, dating messages, and password manager data.",
+        "title": "EXPOSED IN MEMORY",
+        "items": [
+          "Auth tokens",
+          "HTTP cookies",
+          "Private messages",
+          "Internal encryption keys"
+        ]
+      },
+      {
+        "type": "stat",
+        "narration": "Cloudflare reported the leak occurred over 18 million times before it was resolved.",
+        "value": "18",
+        "prefix": "",
+        "suffix": "M+",
+        "label": "Requests leaking private memory"
+      },
+      {
+        "type": "lesson",
+        "narration": "Ancient code can break when modern pipelines change. Do you still audit ancient legacy code?",
+        "text": "Audit **legacy code** when pipelines change",
+        "visual": "A cracked ancient silicon circuit board repaired with glowing modern fiber optic cables."
+      }
+    ]
+  },
+  "pillar": "bug",
+  "source_id": "bug:Cloudbleed",
+  "source_url": "https://en.wikipedia.org/wiki/Cloudbleed",
+  "source_title": "Cloudbleed",
+  "grounded": true,
+  "formats": [
+    "reel"
+  ]
+}

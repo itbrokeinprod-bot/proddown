@@ -1,0 +1,12 @@
+TITLE:
+How Cloudflare Leaked 18 Million Private Sessions (Cloudbleed) #Shorts
+
+DESCRIPTION:
+In 2017, Cloudflare suffered Cloudbleed, a latent buffer overflow triggered by parser changes that leaked sensitive memory over 18 million times. Here is what happened.
+
+Source: https://en.wikipedia.org/wiki/Cloudbleed
+
+#cloudbleed #cloudflare #cybersecurity #devops #infosec #bufferoverflow #systemdesign #softwareengineering #Shorts
+
+TAGS:
+cloudbleed, cloudflare, software bug, cybersecurity, programming, buffer overflow, computer science, devops
