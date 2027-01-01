@@ -167,6 +167,11 @@
     "folder": "posts/2027-01-01-india-myntra-sub-50ms-gpu-banner-ranking",
     "issue": "",
     "published": false,
-    "results": {}
+    "results": {
+      "youtube": "manual"
+    },
+    "errors": [
+      "Instagram reel: POST 17841420788745436/media failed (400): {'error': {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'AxhSodQkOSpvf6HoPudkj1n'}}"
+    ]
   }
 ]
