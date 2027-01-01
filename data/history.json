@@ -155,5 +155,18 @@
     "errors": [
       "Instagram reel: POST 17841420788745436/media failed (400): {'error': {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'Ac9wVF6_lixpkZHnowi3WCy'}}"
     ]
+  },
+  {
+    "date": "2027-01-01",
+    "pillar": "india",
+    "source_id": "india:https://medium.com/myntra-engineering/ads-rank-series-part-1-decoupling-banner-ranking-onto-a-sub-50-ms-gpu-serving-stack-bc6650ff826e?source=rss----7484818e9f88---4",
+    "topic": "Myntra Sub-50ms GPU Banner Ranking",
+    "formats": [
+      "reel"
+    ],
+    "folder": "posts/2027-01-01-india-myntra-sub-50ms-gpu-banner-ranking",
+    "issue": "",
+    "published": false,
+    "results": {}
   }
 ]

@@ -1,0 +1,169 @@
+{
+  "usable": true,
+  "topic": "Myntra Sub-50ms GPU Banner Ranking",
+  "hook": "Why Myntra **froze** their ML model to rank 30x faster",
+  "subhook": "How fixing GPU memory allocations unlocked sub-50 ms ranking for 2,000 banners.",
+  "slides": [
+    {
+      "heading": "Ranking without a search query",
+      "body": "When a shopper opens Myntra's homepage, there is no search query. The ad ranker has to evaluate up to **2,000 eligible banners** and pick the best ones before the page finishes loading.",
+      "code": ""
+    },
+    {
+      "heading": "Coupled to storefront releases",
+      "body": "Banner ranking was trapped inside the storefront ad service. Shipping offline model improvements required a full **storefront release**, and banner features were only as fresh as service caches.",
+      "code": ""
+    },
+    {
+      "heading": "The 30x faster illusion",
+      "body": "Engineers decoupled serving to an **NVIDIA Triton GPU** tier and accelerated tree scoring by 30x using FIL. Tree traversal time fell from 70% to under 5%, but **tail latency barely moved**.",
+      "code": ""
+    },
+    {
+      "heading": "The 200 ms memory trap",
+      "body": "One in every 40 requests spiked past **200 ms**. The preprocessing code allocated fresh GPU arrays per request. The array pool repeatedly compacted memory, stalling GPU device streams for every in-flight request.",
+      "code": ""
+    },
+    {
+      "heading": "Zero allocations on request path",
+      "body": "Engineers eliminated all hot-path allocations using a **double-buffered GPU cache** swapped in background, pinned host memory, and a single fused matrix multiply for all cosine similarities.",
+      "code": "C = Â · Û\n(N × 100) · (100 × 2) → N × 2"
+    },
+    {
+      "heading": "Sub-50 ms at peak scale",
+      "body": "Tail latency dropped to **under 50 ms p99** at the 2,000-candidate ceiling across tens of thousands of requests per minute, cutting cloud GPU serving costs by roughly 20%.",
+      "code": ""
+    }
+  ],
+  "cta": "Follow Prod Down for real engineering breakdowns behind Indian tech scale.",
+  "comment_prompt": "Have you ever debugged tail latency on GPUs?",
+  "caption": "Why Myntra froze their ML model to rank 30x faster.\n\nWhen a shopper visits Myntra's homepage, there is no query to match against. The system must evaluate up to 2,000 eligible banners within the page-load budget. But because ranking logic was coupled to the storefront ad service, shipping model improvements meant waiting on full storefront deploys.\n\nTo break the dependency, Myntra froze the model family and completely decoupled the serving stack onto NVIDIA Triton GPUs. Tree scoring dropped by 30x to under 1 millisecond. Yet, p99 latency barely moved, with 1 in 40 requests spiking over 200 ms.\n\nThe culprit? Fresh GPU array allocations during feature preprocessing forced periodic memory compactions that stalled the entire GPU device stream. By shifting to a double-buffered vector cache and fused matrix multiplication, they removed all request-path allocations and locked p99 well under 50 ms.\n\nHave you ever debugged tail latency on GPUs?",
+  "hashtags": [
+    "#myntra",
+    "#systemdesign",
+    "#machinelearning",
+    "#gpuserving",
+    "#latency",
+    "#softwareengineering",
+    "#backendengineering",
+    "#distributedsystems",
+    "#tritonserver",
+    "#techscaling",
+    "#indianstartups",
+    "#proddown"
+  ],
+  "yt_title": "How Myntra Slashed Banner Ranking to Sub-50ms on GPUs",
+  "yt_description": "Myntra decoupled its homepage banner ranking stack onto NVIDIA Triton GPUs to score 2,000 candidates in under 50 ms. Here is how fixing GPU memory allocations solved their p99 tail latency spikes.",
+  "yt_tags": [
+    "myntra engineering",
+    "gpu serving",
+    "triton inference server",
+    "system design",
+    "tail latency",
+    "ad ranking",
+    "mlops"
+  ],
+  "reel_script": {
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "Myntra made their ranking model 30 times faster, but latency stayed broken.",
+        "headline": "30x Faster, But **Tail Latency Failed**",
+        "visual": "A futuristic glowing server rack with red warning signals pulsing along the edge"
+      },
+      {
+        "type": "shot",
+        "set": "datacenter",
+        "action": "walk",
+        "event": "none",
+        "camera": "dolly",
+        "narration": "When shoppers land on Myntra's homepage, the ranker must score 2,000 banners before the page loads.",
+        "kicker": "",
+        "headline": "",
+        "screen_title": "",
+        "screen_lines": []
+      },
+      {
+        "type": "stat",
+        "narration": "Moving tree inference to GPUs dropped batch scoring under 1 millisecond.",
+        "value": "30",
+        "prefix": "",
+        "suffix": "X",
+        "label": "FASTER TREE SCORING"
+      },
+      {
+        "type": "shot",
+        "set": "monitor",
+        "action": "shocked",
+        "event": "overshoot",
+        "camera": "push",
+        "screen_title": "LATENCY MONITOR",
+        "screen_lines": [
+          "p50: 18ms",
+          "p99: 214ms [FAIL]",
+          "1 in 40 requests stalled"
+        ],
+        "narration": "Then it got worse. The tail latency barely moved, and 1 in 40 requests took over 200 milliseconds.",
+        "kicker": "",
+        "headline": ""
+      },
+      {
+        "type": "compare",
+        "narration": "Profiling showed feature preprocessing was taking 60% of the time, not inference.",
+        "a_title": "INFERENCE",
+        "a_text": "Under 5% of time",
+        "b_title": "PREPROCESSING",
+        "b_text": "Over 60% of time"
+      },
+      {
+        "type": "shot",
+        "set": "desk",
+        "action": "type",
+        "event": "none",
+        "camera": "orbit",
+        "screen_title": "GPU MEMORY PROFILER",
+        "screen_lines": [
+          "alloc: fresh GPU arrays",
+          "pool compaction running",
+          "stream sync stalled"
+        ],
+        "narration": "Allocating fresh GPU arrays per request forced memory compaction, freezing every in-flight query.",
+        "kicker": "",
+        "headline": ""
+      },
+      {
+        "type": "list",
+        "narration": "They banned hot-path allocations using a double-buffered vector cache and one fused matrix multiplication.",
+        "title": "THE ZERO-ALLOCATION FIX",
+        "items": [
+          "Double-buffered GPU cache",
+          "Pinned host memory",
+          "One fused matrix multiply",
+          "Zero-copy DLPack handoff"
+        ]
+      },
+      {
+        "type": "stat",
+        "narration": "That locked p99 tail latency under 50 milliseconds across 2,000 candidates.",
+        "value": "50",
+        "prefix": "<",
+        "suffix": "MS",
+        "label": "P99 TAIL LATENCY"
+      },
+      {
+        "type": "lesson",
+        "narration": "Never allocate dynamic memory on your hot path. Have you ever debugged tail latency on GPUs?",
+        "text": "Never **allocate memory** on the request hot path",
+        "visual": "A sleek glowing GPU processing chip with data flowing cleanly without bottlenecks"
+      }
+    ]
+  },
+  "pillar": "india",
+  "source_id": "india:https://medium.com/myntra-engineering/ads-rank-series-part-1-decoupling-banner-ranking-onto-a-sub-50-ms-gpu-serving-stack-bc6650ff826e?source=rss----7484818e9f88---4",
+  "source_url": "https://medium.com/myntra-engineering/ads-rank-series-part-1-decoupling-banner-ranking-onto-a-sub-50-ms-gpu-serving-stack-bc6650ff826e?source=rss----7484818e9f88---4",
+  "source_title": "Ads Rank Series — Part 1: Decoupling Banner Ranking onto a Sub-50 ms GPU Serving Stack",
+  "grounded": true,
+  "formats": [
+    "reel"
+  ]
+}

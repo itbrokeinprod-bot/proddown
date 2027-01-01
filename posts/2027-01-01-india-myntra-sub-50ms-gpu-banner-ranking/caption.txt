@@ -1,0 +1,13 @@
+Why Myntra froze their ML model to rank 30x faster.
+
+When a shopper visits Myntra's homepage, there is no query to match against. The system must evaluate up to 2,000 eligible banners within the page-load budget. But because ranking logic was coupled to the storefront ad service, shipping model improvements meant waiting on full storefront deploys.
+
+To break the dependency, Myntra froze the model family and completely decoupled the serving stack onto NVIDIA Triton GPUs. Tree scoring dropped by 30x to under 1 millisecond. Yet, p99 latency barely moved, with 1 in 40 requests spiking over 200 ms.
+
+The culprit? Fresh GPU array allocations during feature preprocessing forced periodic memory compactions that stalled the entire GPU device stream. By shifting to a double-buffered vector cache and fused matrix multiplication, they removed all request-path allocations and locked p99 well under 50 ms.
+
+Have you ever debugged tail latency on GPUs?
+
+Source: https://medium.com/myntra-engineering/ads-rank-series-part-1-decoupling-banner-ranking-onto-a-sub-50-ms-gpu-serving-stack-bc6650ff826e?source=rss----7484818e9f88---4
+
+#myntra #systemdesign #machinelearning #gpuserving #latency #softwareengineering #backendengineering #distributedsystems #tritonserver #techscaling #indianstartups #proddown
