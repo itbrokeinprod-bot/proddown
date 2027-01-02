@@ -1,0 +1,12 @@
+TITLE:
+How a DNS Glitch Froze Amazon Web Services #Shorts
+
+DESCRIPTION:
+In 2012, a broken DNS update triggered a latent memory leak in an internal AWS reporting agent, paralyzing EBS volumes across an entire Availability Zone. Here is how AWS diagnosed and fixed the cascading outage.
+
+Source: https://aws.amazon.com/message/680342/
+
+#aws #cloudcomputing #systemdesign #devops #sre #softwareengineering #cloudarchitecture #debugging #Shorts
+
+TAGS:
+aws, outage, devops, sre, system design, cloud computing, software engineering, backend

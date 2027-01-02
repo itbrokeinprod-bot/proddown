@@ -1,0 +1,13 @@
+A single DNS glitch froze Amazon Web Services.
+
+In October 2012, an internal DNS update failed to reach every storage server in an AWS US-East Availability Zone. Storage hosts tried reaching a dead telemetry server, triggering a latent memory leak in a low-priority background reporting agent.
+
+Because storage servers dynamically use system memory for data, aggregate alarms stayed silent until servers ran completely out of RAM. As stuck nodes triggered massive failovers to healthy hosts, the entire zone collapsed under the load.
+
+To make matters worse, an aggressive throttling policy locked customers out of describing their own instances in the AWS console during the outage. AWS recovered the fleet by killing the agent and subsequently rolled out per-process memory limits.
+
+Do your background agents have memory limits?
+
+Source: https://aws.amazon.com/message/680342/
+
+#aws #cloudcomputing #systemdesign #devops #sre #softwareengineering #cloudarchitecture #debugging #webdev #backenddeveloper #programming #infrastructure

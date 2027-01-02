@@ -1,0 +1,161 @@
+{
+  "usable": true,
+  "topic": "AWS EBS memory leak outage 2012",
+  "hook": "A single **DNS glitch** froze Amazon Web Services",
+  "subhook": "How a background telemetry agent triggered a massive cascading failure",
+  "slides": [
+    {
+      "heading": "Volumes get stuck",
+      "body": "On October 22, 2012, at 10:00 AM PDT, storage volumes across one **US-East Availability Zone** degraded and became stuck, unable to process I/O requests. Soon, EC2 instances, RDS databases, and customer applications ground to a halt.",
+      "code": ""
+    },
+    {
+      "heading": "The silent DNS failure",
+      "body": "A week earlier, a data collection server died and was replaced. The **DNS record** update failed to propagate to all internal DNS servers. A fraction of EBS storage servers kept querying the decommissioned collection server address.",
+      "code": ""
+    },
+    {
+      "heading": "The latent memory leak",
+      "body": "Instead of failing gracefully, the background reporting agent had a **latent memory leak** triggered by connection failures. It continuously retried, steadily eating system memory. Because EBS dynamically uses free memory, aggregate monitors never raised an alarm.",
+      "code": ""
+    },
+    {
+      "heading": "Cascading failover storm",
+      "body": "By Monday morning, exhausted servers dropped requests. The system initiated **automatic failovers**, but healthy servers were quickly swamped and exhausted too. As failovers choked the cluster, a large number of EBS volumes froze completely.",
+      "code": ""
+    },
+    {
+      "heading": "Aggressive API throttling",
+      "body": "To protect services during recovery, engineers enabled **aggressive API throttling** at 12:06 PM PDT. It accidentally blocked legitimate management calls like DescribeInstances, locking customers out of their AWS Management Console for over two hours.",
+      "code": ""
+    },
+    {
+      "heading": "The recovery and fix",
+      "body": "At 3:10 PM PDT, engineers found the leak and killed the rogue agent processes, restoring volumes by 4:15 PM PDT. AWS deployed **per-process memory limits**, individual customer throttling metrics, and reliable DNS propagation monitoring.",
+      "code": ""
+    }
+  ],
+  "cta": "Isolated background tools should never take down primary infrastructure.",
+  "comment_prompt": "Do your background agents have memory limits?",
+  "caption": "A single DNS glitch froze Amazon Web Services.\n\nIn October 2012, an internal DNS update failed to reach every storage server in an AWS US-East Availability Zone. Storage hosts tried reaching a dead telemetry server, triggering a latent memory leak in a low-priority background reporting agent.\n\nBecause storage servers dynamically use system memory for data, aggregate alarms stayed silent until servers ran completely out of RAM. As stuck nodes triggered massive failovers to healthy hosts, the entire zone collapsed under the load.\n\nTo make matters worse, an aggressive throttling policy locked customers out of describing their own instances in the AWS console during the outage. AWS recovered the fleet by killing the agent and subsequently rolled out per-process memory limits.\n\nDo your background agents have memory limits?",
+  "hashtags": [
+    "#aws",
+    "#cloudcomputing",
+    "#systemdesign",
+    "#devops",
+    "#sre",
+    "#softwareengineering",
+    "#cloudarchitecture",
+    "#debugging",
+    "#webdev",
+    "#backenddeveloper",
+    "#programming",
+    "#infrastructure"
+  ],
+  "yt_title": "How a DNS Glitch Froze Amazon Web Services",
+  "yt_description": "In 2012, a broken DNS update triggered a latent memory leak in an internal AWS reporting agent, paralyzing EBS volumes across an entire Availability Zone. Here is how AWS diagnosed and fixed the cascading outage.",
+  "yt_tags": [
+    "aws",
+    "outage",
+    "devops",
+    "sre",
+    "system design",
+    "cloud computing",
+    "software engineering",
+    "backend"
+  ],
+  "reel_script": {
+    "scenes": [
+      {
+        "type": "hook",
+        "narration": "A background reporting agent took down Amazon Web Services.",
+        "headline": "A background agent **froze AWS**",
+        "visual": "Cinematic shot of glowing server racks inside a dark datacenter flickering out one by one"
+      },
+      {
+        "type": "flow",
+        "narration": "A replacement server's DNS update failed to reach internal storage nodes.",
+        "nodes": [
+          "Hardware Replace",
+          "DNS Update",
+          "Storage Nodes"
+        ],
+        "fail": 1,
+        "note": "DNS propagation failed"
+      },
+      {
+        "type": "shot",
+        "narration": "Unable to connect, a reporting agent on EBS storage servers triggered a latent memory leak.",
+        "set": "desk",
+        "action": "type",
+        "event": "none",
+        "camera": "push",
+        "kicker": "LATENT BUG",
+        "headline": "Memory leaking silently",
+        "screen_title": "ebs-agent.log",
+        "screen_lines": [
+          "connect: collection server…",
+          "retry attempt: 41829",
+          "allocating retry buffer...",
+          "system free memory dropping"
+        ]
+      },
+      {
+        "type": "shot",
+        "narration": "Because storage nodes use memory dynamically, aggregate monitoring failed to raise an alarm.",
+        "set": "controlroom",
+        "action": "shocked",
+        "event": "screens_down",
+        "camera": "orbit",
+        "kicker": "NO ALARM",
+        "headline": "Monitors saw normal usage",
+        "screen_title": "",
+        "screen_lines": []
+      },
+      {
+        "type": "compare",
+        "narration": "Then it got worse. Memory-exhausted servers triggered automatic failovers, swamping healthy nodes in a domino effect.",
+        "a_title": "INTENDED",
+        "a_text": "Failover to healthy nodes",
+        "b_title": "ACTUAL",
+        "b_text": "Exhausted nodes swamped cluster"
+      },
+      {
+        "type": "timeline",
+        "narration": "At 12:06 PM, aggressive API throttling locked users out of the console until engineers killed the rogue agent.",
+        "events": [
+          {
+            "time": "10:00 AM",
+            "text": "EBS volumes stuck"
+          },
+          {
+            "time": "12:06 PM",
+            "text": "Aggressive throttling enabled"
+          },
+          {
+            "time": "3:10 PM",
+            "text": "Memory freed from agent"
+          },
+          {
+            "time": "4:15 PM",
+            "text": "EBS volumes restored"
+          }
+        ]
+      },
+      {
+        "type": "lesson",
+        "narration": "Always isolate noncritical tasks with strict process resource limits. Do your background agents have memory limits?",
+        "text": "Enforce strict **resource limits** on background processes",
+        "visual": "A futuristic server processor glowing with a clear boundary line containing excess energy"
+      }
+    ]
+  },
+  "pillar": "outage",
+  "source_id": "outage:https://aws.amazon.com/message/680342/",
+  "source_url": "https://aws.amazon.com/message/680342/",
+  "source_title": "Amazon outage",
+  "grounded": true,
+  "formats": [
+    "reel"
+  ]
+}
