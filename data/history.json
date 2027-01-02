@@ -203,6 +203,11 @@
     "folder": "posts/2027-01-02-bug-log4shell-cve-2021-44228",
     "issue": "",
     "published": false,
-    "results": {}
+    "results": {
+      "youtube": "manual"
+    },
+    "errors": [
+      "Instagram reel: POST 17841420788745436/media failed (400): {'error': {'message': 'API access blocked.', 'code': 200, 'type': 'OAuthException', 'error_subcode': 5258005, 'fbtrace_id': 'AXlwmMOcAanh_9TsKk3tHbS'}}"
+    ]
   }
 ]
